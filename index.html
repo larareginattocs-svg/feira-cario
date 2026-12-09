@@ -24,7 +24,7 @@
 <title>Feira Cariô</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Caveat:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: toldo no topo, hero com sol de domingo atrás do selo, faixa corrida com as bancas, ingresso de "quando e onde", ficha sobre o verde do toldo, rodapé vermelho. Só modo claro, de propósito. */
 :root{
@@ -41,6 +41,7 @@
   --verde-esc:#2E6C5F;
   --azul:#2C5B9E;
   --display:"Lilita One", "Arial Black", system-ui, sans-serif;
+  --mao:"Caveat", "Segoe Print", cursive;
   --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme:light;
 }
@@ -49,6 +50,10 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--creme);color:var(--tinta);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:clip}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .12 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 a{color:inherit}
 img{display:block}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
@@ -334,8 +339,42 @@ footer .zap:hover{background:var(--creme);color:var(--vermelho)}
 .perguntas .resp a{color:var(--vermelho);font-weight:800}
 @media (max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:28px}.faq .titulo{position:static}}
 
+/* Varal de fotos */
+.varal-sec{padding-block:40px 96px}
+.varal-sec .titulo{margin-bottom:8px}
+.varal-scroll{overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:24px}
+.varal-scroll::-webkit-scrollbar{display:none}
+.varal{position:relative;display:flex;justify-content:center;gap:26px;padding:34px 32px 10px;min-width:max-content;margin:0 auto;list-style:none}
+.varal .fio{position:absolute;left:0;top:14px;width:100%;height:70px;pointer-events:none;overflow:visible}
+.varal .fio path{fill:none;stroke:var(--tinta);stroke-width:2;opacity:.55}
+.polaroid{
+  position:relative;width:186px;flex:none;scroll-snap-align:center;margin:0;
+  background:#fff;padding:10px 10px 0;border-radius:4px;
+  box-shadow:0 18px 30px -18px rgba(59,36,32,.55),0 2px 4px rgba(59,36,32,.08);
+  transform-origin:50% -18px;animation:balanca 7s ease-in-out infinite;
+  transition:transform .25s ease;transform:rotate(var(--r));
+}
+.polaroid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:var(--linha)}
+.polaroid figcaption{font-family:var(--mao);font-weight:700;font-size:1.35rem;line-height:1.1;text-align:center;padding:10px 4px 12px;color:var(--tinta)}
+.polaroid::before{
+  content:"";position:absolute;top:-16px;left:50%;width:14px;height:30px;margin-left:-7px;border-radius:3px;
+  background:linear-gradient(90deg,#C99B6A,#E2BC8F 50%,#C99B6A);box-shadow:0 2px 3px rgba(59,36,32,.3);
+}
+.polaroid:nth-child(2){--r:-4deg;margin-top:18px;animation-delay:-1s}
+.polaroid:nth-child(3){--r:3deg;margin-top:34px;animation-delay:-3s}
+.polaroid:nth-child(4){--r:-2deg;margin-top:40px;animation-delay:-2s}
+.polaroid:nth-child(5){--r:4deg;margin-top:30px;animation-delay:-4s}
+.polaroid:nth-child(6){--r:-3deg;margin-top:16px;animation-delay:-5s}
+.polaroid:nth-child(7){--r:2deg;margin-top:0;animation-delay:-6s}
+.polaroid{--r:2deg}
+@keyframes balanca{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -0.4))}}
+.polaroid:hover{animation-play-state:paused;transform:rotate(0) translateY(-6px) scale(1.04);z-index:2}
+.varal-dica{display:none;font-family:var(--mao);font-size:1.3rem;color:var(--muted);text-align:center;margin:0}
+@media (max-width:1100px){.varal{justify-content:flex-start}.varal-dica{display:block}}
+@media (max-width:480px){.polaroid{width:160px}.polaroid figcaption{font-size:1.2rem}}
+
 /* Vídeos */
-.video-sec{padding-block:96px 104px}
+.video-sec{padding-block:96px 40px}
 .video-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
 .video-txt{display:grid;gap:22px;min-width:0}
 .video-txt .titulo{margin:0}
@@ -365,7 +404,7 @@ footer .zap:hover{background:var(--creme);color:var(--vermelho)}
 }
 
 @media (prefers-reduced-motion: reduce){
-  .sol,.faixa-trilho,.agora::before{animation:none}
+  .sol,.faixa-trilho,.agora::before,.polaroid{animation:none}
   .btn,.bancas li{transition:none}
   .btn:hover,.bancas li:hover{transform:none}
   html{scroll-behavior:auto}
@@ -452,6 +491,27 @@ footer .zap:hover{background:var(--creme);color:var(--vermelho)}
         </figure>
       </div>
     </div>
+  </section>
+
+  <section class="varal-sec" aria-labelledby="varal-titulo">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="tag">Fotos da feira</span>
+        <h2 id="varal-titulo">Retratos de domingo</h2>
+      </div>
+    </div>
+    <div class="varal-scroll">
+      <div class="varal">
+        <svg class="fio" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 6 Q500 80 1010 6"/></svg>
+          <figure class="polaroid"><img src="media/foto1.jpg" alt="Camisetas estampadas com frases positivas" loading="lazy" width="480" height="600"><figcaption>camiseta com recado</figcaption></figure>
+          <figure class="polaroid"><img src="media/foto2.jpg" alt="Barraca com sacola de crochê e a placa da Feira Cariô" loading="lazy" width="480" height="600"><figcaption>tem Cariô em toda banca</figcaption></figure>
+          <figure class="polaroid"><img src="media/foto3.jpg" alt="Expositora sorrindo entre colares pendurados" loading="lazy" width="480" height="600"><figcaption>sorriso de quem faz</figcaption></figure>
+          <figure class="polaroid"><img src="media/foto4.jpg" alt="Mesa com anéis, pulseiras e colares coloridos" loading="lazy" width="480" height="600"><figcaption>bijuteria colorida</figcaption></figure>
+          <figure class="polaroid"><img src="media/foto5.jpg" alt="Ecobags com alças coloridas penduradas" loading="lazy" width="480" height="600"><figcaption>ecobag com frase</figcaption></figure>
+          <figure class="polaroid"><img src="media/foto6.jpg" alt="Camisas com estampa autoral vermelha" loading="lazy" width="480" height="600"><figcaption>estampa autoral</figcaption></figure>
+      </div>
+    </div>
+    <p class="varal-dica">arrasta pro lado pra ver mais →</p>
   </section>
 
   <section id="feira">
