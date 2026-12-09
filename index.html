@@ -693,13 +693,14 @@ footer .zap:hover{background:var(--creme);color:var(--vermelho)}
           </div>
 
           <div class="enviar">
-            <button class="btn btn-cheio" type="submit">Quero expor na Cariô</button>
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="f-site">Não preencha</label><input type="text" id="f-site" tabindex="-1" autocomplete="off"></div>
+            <button class="btn btn-cheio" type="submit" id="btn-enviar">Quero expor na Cariô</button>
             <span class="aviso" id="aviso" hidden>Preencha os campos marcados com *</span>
           </div>
         </form>
 
         <div class="ficha pronto" id="pronto" hidden>
-          <h3>Ficha pronta!</h3>
+          <h3 id="pronto-titulo">Ficha pronta!</h3>
           <p id="pronto-txt">Agora é só enviar para a organização pelo WhatsApp.</p>
           <pre id="pronto-msg"></pre>
           <div class="acoes">
@@ -752,7 +753,8 @@ footer .zap:hover{background:var(--creme);color:var(--vermelho)}
 const CONTATOS = {
   instagram: "feira.cario",
   whatsapp: "5521977208425",
-  email: ""
+  email: "",
+  planilha: ""     // link do Apps Script (termina em /exec)
 };
 
 (function(){
@@ -799,7 +801,7 @@ const CONTATOS = {
   const ficha = document.getElementById("ficha"), pronto = document.getElementById("pronto");
   const val = id => document.getElementById(id).value.trim();
   const marcados = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
-  ficha.addEventListener("submit", e=>{
+  ficha.addEventListener("submit", async e=>{
     e.preventDefault();
     let ok = true;
     ["f-nome","f-marca","f-zap","f-desc"].forEach(id=>{
@@ -832,14 +834,43 @@ const CONTATOS = {
     const msg = linhas.join("\n");
     document.getElementById("pronto-msg").textContent = msg;
 
+    // Envia para a planilha, quando configurada
+    let salvo = false;
+    if(CONTATOS.planilha){
+      const btnEnv = document.getElementById("btn-enviar");
+      btnEnv.disabled = true; btnEnv.textContent = "Enviando...";
+      const dados = new URLSearchParams({
+        nome: val("f-nome"), marca: val("f-marca"), whatsapp: val("f-zap"), instagram: val("f-insta"),
+        categorias: cats.join(", "), produtos: val("f-desc"), bairro: val("f-bairro"), frequencia: val("f-freq"),
+        estrutura: marcados("estrutura")[0] || "", tomada: marcados("energia")[0] || "",
+        experiencia: marcados("exp")[0] || "", pagamento: marcados("pag").join(", "),
+        obs: val("f-obs"), site: val("f-site")
+      });
+      try{
+        await fetch(CONTATOS.planilha, {method:"POST", mode:"no-cors", body:dados});
+        salvo = true;
+      }catch(err){ salvo = false; }
+      btnEnv.disabled = false; btnEnv.textContent = "Quero expor na Cariô";
+    }
+
     const zap = document.getElementById("pronto-zap");
+    const titulo = document.getElementById("pronto-titulo"), txt = document.getElementById("pronto-txt");
     if(zapNum){
       zap.href = "https://wa.me/" + zapNum + "?text=" + encodeURIComponent(msg);
       zap.hidden = false;
-      document.getElementById("pronto-txt").textContent = "Toque em Enviar pelo WhatsApp para mandar a ficha para a organização. A mensagem já vai escrita, é só apertar enviar.";
+    } else zap.hidden = true;
+    if(salvo){
+      titulo.textContent = "Inscrição enviada!";
+      txt.textContent = "Recebemos sua ficha. A organização analisa e chama você no WhatsApp quando abrir vaga. Se quiser, mande também uma mensagem pra gente.";
+      zap.textContent = "Falar no WhatsApp também";
+      zap.className = "btn btn-linha";
     } else {
-      zap.hidden = true;
-      document.getElementById("pronto-txt").textContent = "Copie a ficha abaixo e mande para a organização da feira.";
+      titulo.textContent = "Ficha pronta!";
+      txt.textContent = zapNum
+        ? "Toque em Enviar pelo WhatsApp para mandar a ficha para a organização. A mensagem já vai escrita, é só apertar enviar."
+        : "Copie a ficha abaixo e mande para a organização da feira.";
+      zap.textContent = "Enviar pelo WhatsApp";
+      zap.className = "btn btn-cheio";
     }
     ficha.hidden = true; pronto.hidden = false;
     pronto.scrollIntoView({block:"start",behavior:"smooth"});
