@@ -318,6 +318,22 @@ footer .zap:hover{background:var(--creme);color:var(--vermelho)}
   .marca{padding:20px;gap:16px}
   .marca img{width:84px;height:84px}
 }
+/* Perguntas */
+.onde{border-bottom:0}
+.faq{background:var(--papel);padding-top:24px}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.faq .titulo{margin:0;position:sticky;top:24px}
+.perguntas{display:grid;gap:12px;min-width:0}
+.perguntas details{background:var(--creme);border:2px solid var(--linha);border-radius:18px;transition:border-color .15s,background .15s}
+.perguntas details[open]{border-color:var(--mostarda);background:#fff}
+.perguntas summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:800;font-size:1.08rem;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";font-family:var(--display);font-size:1.7rem;color:var(--vermelho);line-height:1;flex:none;transition:transform .2s}
+.perguntas details[open] summary::after{transform:rotate(45deg)}
+.perguntas .resp{margin:0;padding:0 22px 20px;color:var(--tinta)}
+.perguntas .resp a{color:var(--vermelho);font-weight:800}
+@media (max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:28px}.faq .titulo{position:static}}
+
 /* Vídeos */
 .video-sec{padding-block:96px 104px}
 .video-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
@@ -511,6 +527,42 @@ footer .zap:hover{background:var(--creme);color:var(--vermelho)}
         <iframe title="Mapa: Rua Jerônimo Cerqueira, 26, Camorim" src="https://www.google.com/maps?q=Rua+Jer%C3%B4nimo+Cerqueira,+26,+Camorim,+Rio+de+Janeiro+-+RJ&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
       <!--/MAPA-->
+    </div>
+  </section>
+
+  <section id="duvidas" class="faq">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="tag">Dúvidas</span>
+        <h2>Perguntas frequentes</h2>
+        <p>Ficou alguma dúvida? Chama a gente no Instagram ou no WhatsApp.</p>
+      </div>
+      <div class="perguntas">
+        <details open>
+          <summary>Se chover, tem feira?</summary>
+          <p class="resp">Depende da chuva. Se o tempo fechar e a feira for cancelada, a gente avisa no Instagram <a href="https://instagram.com/feira.cario" target="_blank" rel="noopener">@feira.cario</a>. Vale dar uma olhada lá antes de sair de casa.</p>
+        </details>
+        <details>
+          <summary>Posso levar meu pet?</summary>
+          <p class="resp">Pode sim, pet é muito bem-vindo! Só traga na coleira e na guia.</p>
+        </details>
+        <details>
+          <summary>Onde estacionar?</summary>
+          <p class="resp">Dá para parar o carro na rua, nas ruas em volta da feira.</p>
+        </details>
+        <details>
+          <summary>Quais formas de pagamento são aceitas?</summary>
+          <p class="resp">Depende da barraca, mas a maioria aceita Pix. Vale levar um dinheirinho também.</p>
+        </details>
+        <details>
+          <summary>Precisa pagar para entrar?</summary>
+          <p class="resp">Não. A entrada é livre, é só chegar.</p>
+        </details>
+        <details>
+          <summary>Quero vender na feira. Como faço?</summary>
+          <p class="resp">Preencha a <a href="#expor">ficha de inscrição</a> aqui no site. A organização analisa e chama no WhatsApp quando abrir vaga.</p>
+        </details>
+      </div>
     </div>
   </section>
 
